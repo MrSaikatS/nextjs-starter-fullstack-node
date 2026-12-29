@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/shadcnui/button";
 import ToastButton from "@/components/ToastButton";
 
-export default function Home() {
+const Home = () => {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
       <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
@@ -27,4 +27,6 @@ export default function Home() {
       </div>
     </main>
   );
-}
+};
+
+export default Home;

@@ -4,7 +4,7 @@ import { Button } from "@/components/shadcnui/button";
 import { MoonStarIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 
-export default function ThemeToggleButton() {
+const ThemeToggleButton = () => {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -17,4 +17,6 @@ export default function ThemeToggleButton() {
       <MoonStarIcon className="hidden dark:block" />
     </Button>
   );
-}
+};
+
+export default ThemeToggleButton;

@@ -10,9 +10,7 @@ const scriptProps = {
   type: typeof window === "undefined" ? "text/javascript" : "text/plain",
 };
 
-export default function ThemeProvider(
-  props: ComponentProps<typeof NextThemesProvider>,
-) {
+const ThemeProvider = (props: ComponentProps<typeof NextThemesProvider>) => {
   return (
     <NextThemesProvider
       attribute="class"
@@ -21,4 +19,6 @@ export default function ThemeProvider(
       {...props}
     />
   );
-}
+};
+
+export default ThemeProvider;

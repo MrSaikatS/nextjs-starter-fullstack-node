@@ -3,7 +3,7 @@
 import { Button } from "@/components/shadcnui/button";
 import { toast } from "@/components/shadcnui/toast";
 
-export default function ToastButton() {
+const ToastButton = () => {
   return (
     <Button
       variant="secondary"
@@ -14,4 +14,6 @@ export default function ToastButton() {
       Show a toast
     </Button>
   );
-}
+};
+
+export default ToastButton;
