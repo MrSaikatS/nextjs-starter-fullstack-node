@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@hookform/resolvers": "^7.0.40",
     "@prisma/orm-family-sql": "~8.0.1",
     "@prisma/orm-framework": "~8.0.1",
     "@prisma/orm-sqlite": "~8.0.1-ea.0",
@@ -32,6 +33,7 @@
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "^7.94.0",
     "shadcn": "^4.24.1",
     "temporal-polyfill": "^1.0.8",
     "tw-animate-css": "^1.5.0",
