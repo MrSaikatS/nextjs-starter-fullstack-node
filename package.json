@@ -11,10 +11,19 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "bun run typecheck && bun run lint && bun run format:check"
+    "check": "bun run typecheck && bun run lint && bun run format:check",
+    "contract:emit": "prisma contract emit",
+    "migration:plan": "prisma migration plan",
+    "migrate": "prisma db migrate",
+    "studio": "prisma studio --no-browser"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@prisma/orm-family-sql": "~8.0.1",
+    "@prisma/orm-framework": "~8.0.1",
+    "@prisma/orm-sqlite": "~8.0.1-ea.0",
+    "@prisma/orm-target-sqlite": "~8.0.1-ea.0",
+    "@prisma/orm-toolchain": "~8.0.1",
     "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -24,6 +33,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",
+    "temporal-polyfill": "^1.0.8",
     "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
   },
@@ -33,10 +43,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "prisma": "~8.0.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
@@ -50,7 +62,7 @@
     "unrs-resolver"
   ],
   "engines": {
-    "node": ">=24.x.x",
+    "node": "^24.11.0 || >=26.0.0",
     "npm": ">=11.x.x"
   },
   "author": "Saikat Sardar",
