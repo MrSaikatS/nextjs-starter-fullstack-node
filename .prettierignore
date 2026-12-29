@@ -1,0 +1,7 @@
+# Written by `next dev`
+AGENTS.md
+
+# Written by Prisma
+migrations
+src/prisma/contract.json
+src/prisma/contract.d.ts

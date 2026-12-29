@@ -1,18 +1,23 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { ComponentProps } from "react";
-import { Toaster } from "../shadcnui/toast";
+import type { ComponentProps } from "react";
 
-type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
+// next-themes sets the theme with an inline script before the first paint.
+// React warns when it renders an executable script in the browser, where the
+// script would never run anyway, so it is only executable in the server HTML.
+const scriptProps = {
+  type: typeof window === "undefined" ? "text/javascript" : "text/plain",
+};
 
-const ThemeProvider = ({ children, ...props }: ThemeProviderProps) => {
+const ThemeProvider = (props: ComponentProps<typeof NextThemesProvider>) => {
   return (
-    <NextThemesProvider {...props}>
-      {children}
-
-      <Toaster timeout={2000} />
-    </NextThemesProvider>
+    <NextThemesProvider
+      attribute="class"
+      disableTransitionOnChange
+      scriptProps={scriptProps}
+      {...props}
+    />
   );
 };
 

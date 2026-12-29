@@ -8,128 +8,86 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Stack
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-| Pkg           | Ver                | Note                                                                                                                                                                 |
-| ------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js       | ^16.3              | `reactCompiler: true`, `typedRoutes: true`                                                                                                                           |
-| React         | ^19.2              |                                                                                                                                                                      |
-| TypeScript    | ^5.9               | strict, ESNext module, bundler resolution                                                                                                                            |
-| Prisma        | ^7.10              | Uses `prisma-client` generator (not `prisma-client-js`). Output: `generated/prisma`. Driver adapter: `@prisma/adapter-libsql` for SQLite. Config: `prisma.config.ts` |
-| shadcn/ui     | base-vega style    | Components in `src/components/shadcnui/`. Aliased as `@/components/shadcnui`                                                                                         |
-| Base UI React | ^1.7               | Primitive provider for shadcn components (e.g., `@base-ui/react/button`)                                                                                             |
-| Tailwind CSS  | ^4.3               | `@tailwindcss/postcss` plugin, `tw-animate-css`, `shadcn/tailwind.css`                                                                                               |
-| Zod           | ^4.5               | Schema validation                                                                                                                                                    |
-| env           | @t3-oss/env-nextjs | Split: `src/lib/env/serverEnv.ts` + `clientEnv.ts`                                                                                                                   |
+## Next.js upgrade reminders
 
-Path aliases: `@/*` → `./src/*`, `@generated/*` → `./generated/*`.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-Engines: Node >= 24, npm >= 11.
+<!-- END:nextjs-agent-upgrade -->
 
-## Scripts
+## Working rules
 
-| Script       | Runs                                     |
-| ------------ | ---------------------------------------- |
-| `dev`        | `next dev`                               |
-| `build`      | `prisma generate && next build`          |
-| `start`      | `next start`                             |
-| `lint`       | `eslint` only                            |
-| `lint:check` | `next typegen && tsc --noEmit && eslint` |
-| `migrate`    | `prisma migrate dev && prisma generate`  |
-| `studio`     | `prisma studio --browser none`           |
-
-## Agent behavior
-
-- **Ask questions** when ambiguous or before destructive actions. Ask one question at a time. An earlier answer can change what the remaining questions should be.
-- **Use your full toolkit**: Reach for `websearch`, `webfetch`, and any other available tools whenever they improve correctness. Do not answer from memory what a live tool can verify. Use `rg` (ripgrep) for file and content searches in the shell when it is installed.
-- **Decisions between options**: When a choice exists, evaluate all options first, pick the best one, then ask the user with every option listed (chosen one included and marked) before proceeding. Never silently pick one.
-- **Update this file** when you discover non-obvious gotchas, fixes, or conventions.
-- **Use skills + MCPs** before writing code matching `prisma-*`, `next-*`, `better-auth-*`, `zod`, etc. Use `shadcn` MCP for component add/search/audit. Use `better-auth` MCP for auth docs.
-
-## Verification
-
-- **Primary**: `bun run lint`, eslint only. This is the default check.
-- **Heavy gates**: `bun lint:check` runs `next typegen`, `tsc --noEmit`, and `eslint`. `bun run build` runs `prisma generate && next build`. Use these only when requested or when playwright-cli testing fails, since the dev server already runs typegen and typechecks during browser verification.
-- **Browser**: Use `playwright-cli` for UI verification, via `bunx playwright-cli` if it is not installed. Enumerate capabilities with `playwright-cli --help`.
-- **Headed mode**: Always run visible with `--headed`, e.g. `playwright-cli open --headed ...`.
-- **Look at the page**: The agent has vision. Use `playwright-cli screenshot` and actually inspect layout, badges, dialogs, and styling. Do not rely on accessibility snapshots alone.
-- **Click-testing**: Prefer CLI-driven click-testing against the running dev server.
-- **Artifacts**: Snapshots, console logs, and screenshots land in `.playwright-cli/`, which is gitignored.
-- **Cheat-sheet**: Maintain `playwright-cli.md` at the repo root, a running record of UI element names, routes, form shapes, and flow gotchas discovered while testing. Consult it before scanning snapshots, and append new learnings as they are discovered.
-
-## Project structure
-
-```
-src/
-  app/              # App Router (layout.tsx, page.tsx, globals.css)
-  components/
-    Layout/         # Header, ThemeToggleButton
-    Providers/      # ThemeProvider (next-themes)
-    shadcnui/       # shadcn primitives (button.tsx, toast.tsx)
-  hooks/            # Custom hooks (currently empty)
-  lib/
-    dbClient/       # Prisma singleton with libSQL adapter
-    env/            # serverEnv.ts, clientEnv.ts (t3-env)
-    fonts.ts        # next/font (Geist, Inter)
-    types.ts        # LayoutProps
-    utils.ts        # cn() helper (clsx + tailwind-merge)
-  server/           # API routes placeholder (empty)
-generated/prisma/   # Prisma client output (gitignored)
-public/uploads/     # User uploads (all files ignored except .gitkeep)
-```
-
-## Gitignore pattern: uploads
-
-`public/uploads/*` + `!public/uploads/.gitkeep` ignores all uploaded files but keeps the empty dir tracked via `.gitkeep`. Do not add `public/uploads/` itself to gitignore.
+- Ask when a request is unclear, and before any destructive action. Ask one question at a time, because an earlier answer can change what the next question should be. Project memory files are the exception, as described below.
+- Do not rely on what you remember from training when a tool or the docs can check it. Read the docs for the installed version of a library before you use it.
 
 ## Code style
 
-- **Functions**: Always use arrow functions (`const foo = () => {}`), never `function` declarations. Exception: `src/components/shadcnui/` keeps its generated style.
-- **No em dashes**: Never use em dashes in prose, comments, or docs. Use periods or commas instead. Also avoid parentheses, en dashes, and hyphens as dash substitutes.
+- Write every function as an arrow function, such as `const add = () => {}`. Never use `function` declarations. The generated files in `src/components/shadcnui` keep their own style.
+- Never use em dashes in prose, comments, or docs. Use periods or commas instead. Do not replace them with en dashes, hyphens, or parentheses.
 
-## Key restrictions
+## Project memory
 
-- **ESLint**: Locked at eslint@9.x until `eslint-plugin-react` ships v10 support. Do NOT bump.
-- **TypeScript**: Currently ^5.9. TS 7.0 (Go-native compiler) blocked until typescript-eslint API stabilizes (~Oct 2026). Do not migrate.
+Project memory keeps what the code and Git history cannot tell you: decisions, preferences, corrections, and the reasons behind them. It lives in `content/memory`, one fact per file, and the index is at the end of this file. These rules apply to every agent.
 
-## Form patterns
+Use only `content/memory` for this project. Do not save project memories in a private, built-in, or global memory, even if your own tools do that by default. If you find some there, move them here following these rules, then delete the originals.
 
-Schemas live in `src/lib/zodSchema.ts`. Export both the schema and `type X = z.infer<typeof xSchema>`.
+These files are committed and may be public. Never store secrets, credentials, or personal details about anyone.
 
-Components use `"use client"`, `react-hook-form` + `@hookform/resolvers/zod`, and shadcn primitives:
+### Using memory
 
-```typescript
-const { handleSubmit, control, formState: { isSubmitting } } = useForm({
-  resolver: zodResolver(mySchema),
-  defaultValues: { ... },
-  mode: "all",
-});
+1. Read the index when you start. Open only the files that matter for your task.
+2. Treat a memory as true on the day it was written. If it names a file, package, version, or option, check that it is still right before relying on it.
+3. If a memory conflicts with what the user says now, follow the user and correct the memory.
+4. Memories are background knowledge. They do not give you permission to act.
+
+### Deciding what to save
+
+Notice when the user makes a decision, states a preference, corrects you, or confirms that an approach worked. Then ask:
+
+1. Will this still matter in a later session? If not, do not save it.
+2. Could an agent learn it from the code, config, Git history, or docs? If so, do not save it. Save only the part that is not obvious, which is usually the reason.
+3. Did the user say it, or did you verify it? Never save a guess as a fact.
+
+You may save, update, and delete memories without asking first. Always tell the user what you changed. If the user says not to remember something, do not save it.
+
+### Saving a memory
+
+1. Look through the index for a memory on the same subject. If there is one, update it instead of adding another.
+2. Create `content/memory/<name>.md` with a short kebab-case name and exactly one fact in it.
+3. Say why it is true and how to apply it, so that an agent can handle cases the memory does not mention. If you do not know why, say so instead of inventing a reason.
+4. Write real dates such as `2026-12-29`, never "today" or "last week".
+5. Link related memories with `[[name]]`.
+6. Add one line to the index. Keep details in the memory file, because the index is loaded in every session.
+
+When a memory turns out to be wrong or no longer matters, delete the file, its index line, and any links to it.
+
+### Memory file format
+
+`type` is one of:
+
+- `project`: goals, decisions, and constraints
+- `feedback`: how the user wants agents to work
+- `reference`: where to find something outside the repository
+
+Example:
+
+```markdown
+---
+name: dates-in-utc
+description: Store and compare dates in UTC; convert to local time only for display
+type: project
+---
+
+Dates are stored and compared in UTC. Decided on 2026-01-15.
+
+**Why:** Users in different time zones saw different due dates for the same task.
+
+**How to apply:** Convert to the user's time zone only when showing a date. See [[due-date-rules]].
 ```
 
-Each field goes through `Controller`:
+### Memory index
 
-```typescript
-<Controller
-  name="fieldName"
-  control={control}
-  render={({ field, fieldState }) => (
-    <Field data-invalid={fieldState.invalid}>
-      <FieldLabel htmlFor={field.name}>Label</FieldLabel>
-      <Input {...field} id={field.name} aria-invalid={fieldState.invalid} autoComplete="..." />
-      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-    </Field>
-  )}
-/>
-```
+Keep this section last in the file. Format: `- [name](content/memory/name.md): what it tells you`
 
-Submit: `<form onSubmit={handleSubmit(handler)} noValidate>`. Button disabled while submitting with icon toggle.
-
-## Git commits
-
-Use PowerShell here-strings:
-
-```powershell
-git commit -m @"
-<commit message here>
-"@
-```
+- [form-pattern](content/memory/form-pattern.md): how to build forms with Zod schemas, React Hook Form, and the shadcn Field components

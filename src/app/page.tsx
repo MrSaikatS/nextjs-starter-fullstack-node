@@ -1,29 +1,32 @@
-import Header from "@/components/Layout/Header";
+import { buttonVariants } from "@/components/shadcnui/button";
 import ToastButton from "@/components/ToastButton";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Next.js Starter Fullstack",
-  description: "Production grade Fullstack Next.js starter template",
-};
-
-const page = () => {
+const Home = () => {
   return (
-    <>
-      <Header />
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+      <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        Next.js Starter Fullstack
+      </h1>
 
-      <main className="grid h-dvh place-items-center">
-        <section className="space-y-4 text-center">
-          <h1 className="text-5xl font-semibold">Next.js Starter Fullstack</h1>
-          <h2 className="text-3xl">
-            Production grade Fullstack Next.js starter template
-          </h2>
+      <p className="max-w-prose text-lg text-pretty text-muted-foreground">
+        Production-ready fullstack Next.js starter template
+      </p>
 
-          <ToastButton />
-        </section>
-      </main>
-    </>
+      <div className="flex flex-wrap justify-center gap-3">
+        <a
+          href="https://github.com/MrSaikatS/nextjs-starter-fullstack-node"
+          className={buttonVariants({ size: "lg" })}>
+          View on GitHub
+        </a>
+        <a
+          href="https://nextjs.org/docs"
+          className={buttonVariants({ variant: "outline", size: "lg" })}>
+          Next.js docs
+        </a>
+        <ToastButton />
+      </div>
+    </main>
   );
 };
 
-export default page;
+export default Home;

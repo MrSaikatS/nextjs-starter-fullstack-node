@@ -1,0 +1,12 @@
+// use prisma-8
+
+capabilities {
+  +sqlite3_39
+  +sqliteDriver
+}
+
+// Add your models below. After every change, run:
+//
+//   bun run contract:emit
+//   bun run migration:plan --name what-changed
+//   bun run migrate

@@ -1,19 +1,16 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Noto_Sans, Nunito_Sans } from "next/font/google";
 
-export const interHeading = Inter({
+export const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
-  display: "swap",
-  variable: "--font-heading",
+  variable: "--font-sans",
 });
 
-export const geistSans = Geist({
+export const notoSansHeading = Noto_Sans({
   subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
+  variable: "--font-heading",
 });
 
 export const geistMono = Geist_Mono({
   subsets: ["latin"],
-  display: "swap",
   variable: "--font-geist-mono",
 });
