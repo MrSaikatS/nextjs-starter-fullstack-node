@@ -1,3 +1,6 @@
+import Header from "@/components/Layout/Header";
+import ThemeProvider from "@/components/Providers/ThemeProvider";
+import { Toaster } from "@/components/shadcnui/toast";
 import { geistMono, notoSansHeading, nunitoSans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -15,13 +18,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "h-full antialiased",
         nunitoSans.variable,
         notoSansHeading.variable,
         geistMono.variable,
       )}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <ThemeProvider>
+          <Header />
+          {children}
+          <Toaster />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/shadcnui/button";
+import ToastButton from "@/components/ToastButton";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
           className={buttonVariants({ variant: "outline", size: "lg" })}>
           Next.js docs
         </a>
+        <ToastButton />
       </div>
     </main>
   );
