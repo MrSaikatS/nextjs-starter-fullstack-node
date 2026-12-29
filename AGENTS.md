@@ -16,6 +16,16 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Working rules
+
+- Ask when a request is unclear, and before any destructive action. Ask one question at a time, because an earlier answer can change what the next question should be. Project memory files are the exception, as described below.
+- Do not rely on what you remember from training when a tool or the docs can check it. Read the docs for the installed version of a library before you use it.
+
+## Code style
+
+- Write every function as an arrow function, such as `const add = () => {}`. Never use `function` declarations. The generated files in `src/components/shadcnui` keep their own style.
+- Never use em dashes in prose, comments, or docs. Use periods or commas instead. Do not replace them with en dashes, hyphens, or parentheses.
+
 ## Project memory
 
 Project memory keeps what the code and Git history cannot tell you: decisions, preferences, corrections, and the reasons behind them. It lives in `content/memory`, one fact per file, and the index is at the end of this file. These rules apply to every agent.
@@ -64,23 +74,20 @@ Example:
 
 ```markdown
 ---
-name: v3-uses-prisma-8
-description: v3 uses Prisma 8, so v2's Prisma 7 setup does not carry over
+name: dates-in-utc
+description: Store and compare dates in UTC; convert to local time only for display
 type: project
 ---
 
-v3 uses the latest Prisma, version 8. Decided on 2026-12-29.
+Dates are stored and compared in UTC. Decided on 2026-01-15.
 
-**Why:** The user wants v3 on the latest Prisma.
+**Why:** Users in different time zones saw different due dates for the same task.
 
-**How to apply:** Follow the Prisma 8 docs and do not copy v2's setup. See [[v3-database-choice]].
+**How to apply:** Convert to the user's time zone only when showing a date. See [[due-date-rules]].
 ```
 
 ### Memory index
 
 Keep this section last in the file. Format: `- [name](content/memory/name.md): what it tells you`
 
-- [v3-goal](content/memory/v3-goal.md): v3 rebuilds v2's features on a cleaner base, one feature at a time
-- [v3-uses-prisma-8](content/memory/v3-uses-prisma-8.md): v3 uses Prisma 8, so v2's Prisma 7 setup does not carry over
-- [v3-database-choice](content/memory/v3-database-choice.md): the starter includes SQLite for simple use; PostgreSQL is what people use in production
-- [starter-stays-blank](content/memory/starter-stays-blank.md): no models, tables, or example pages; set tools up and leave the content to users
+- [form-pattern](content/memory/form-pattern.md): how to build forms with Zod schemas, React Hook Form, and the shadcn Field components
