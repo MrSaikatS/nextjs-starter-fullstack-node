@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.96.0",
@@ -22,7 +23,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",
-    "tw-animate-css": "^1.5.0"
+    "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
